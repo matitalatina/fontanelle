@@ -16,14 +16,14 @@ export default function TileLayerSelector({
   selectedTileLayer,
   onChange,
 }: TileLayerSelectorProps) {
-  const t = useTranslations('common');
+  const t = useTranslations("common");
 
   return (
     <li>
       <details>
         <summary>
           <FontAwesomeIcon icon={faMap} className="mr-2" />
-          {t('mapStyle')}
+          {t("mapStyle")}
         </summary>
         <ul>
           <li>
@@ -36,7 +36,7 @@ export default function TileLayerSelector({
                 size="sm"
                 className="mr-2"
               />
-              <span>{t('openStreetMap')}</span>
+              <span>{t("openStreetMap")}</span>
             </a>
           </li>
           <li>
@@ -45,7 +45,7 @@ export default function TileLayerSelector({
               onClick={() => onChange("cyclosm")}
             >
               <FontAwesomeIcon icon={faBicycle} size="sm" className="mr-2" />
-              <span>{t('cyclosm')}</span>
+              <span>{t("cyclosm")}</span>
             </a>
           </li>
         </ul>

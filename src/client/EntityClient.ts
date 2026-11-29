@@ -6,10 +6,7 @@ import { Playground } from "@/lib/playgrounds";
 
 // Entity types configuration
 export type EntityType =
-  | "stations"
-  | "toilets"
-  | "bicycleParkings"
-  | "playgrounds";
+  "stations" | "toilets" | "bicycleParkings" | "playgrounds";
 export type EntityData = Station | Toilet | BicycleParking | Playground;
 
 export interface EntityConfig {

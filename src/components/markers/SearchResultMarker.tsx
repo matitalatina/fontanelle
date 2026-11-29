@@ -37,7 +37,7 @@ export default function SearchResultMarker({
       >
         <div className="w-full min-w-32 max-w-64 flex flex-col space-y-4">
           <div className="flex flex-col flex-1 space-y-2">
-            <div className="text-lg font-bold">{t('search.resultTitle')}</div>
+            <div className="text-lg font-bold">{t("search.resultTitle")}</div>
             <div className="text-sm">{displayName}</div>
           </div>
           <div className="flex justify-between flex-row gap-2">
@@ -50,7 +50,7 @@ export default function SearchResultMarker({
             </button>
             <SharePositionButton
               latLng={position}
-              markerType={t('app.markerTypes.searchResult')}
+              markerType={t("app.markerTypes.searchResult")}
             />
             <GoToButton latLng={position} />
           </div>

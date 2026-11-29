@@ -79,20 +79,20 @@ export default function SharePositionButton({
       className={`${
         tooltipIsOpen ? "tooltip tooltip-open" : ""
       } tooltip-bottom`}
-      data-tip={t('share.shared')}
+      data-tip={t("share.shared")}
     >
       <button
         className="btn btn-outline"
-        aria-label={t('app.sharingLabel')}
+        aria-label={t("app.sharingLabel")}
         onClick={() =>
           sharePosition(
             latLng,
             markerType,
             {
-              positionTitle: t('share.positionTitle'),
-              positionPrefix: t('share.positionPrefix'),
-              positionSuffix: t('share.positionSuffix'),
-              unableToSharePosition: t('share.positionUnavailable'),
+              positionTitle: t("share.positionTitle"),
+              positionPrefix: t("share.positionPrefix"),
+              positionSuffix: t("share.positionSuffix"),
+              unableToSharePosition: t("share.positionUnavailable"),
             },
             showTooltip,
           )

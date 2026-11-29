@@ -114,7 +114,12 @@ export default async function Home({
     "text-toilet",
     "text-playground",
   ];
-  const statKeys = ["fountains", "bikeParking", "toilets", "playgrounds"] as const;
+  const statKeys = [
+    "fountains",
+    "bikeParking",
+    "toilets",
+    "playgrounds",
+  ] as const;
   const benefitIcons = [faSearch, faFaucetDrip, faLeaf, faUsers, faSyncAlt];
   const benefitKeys = [
     "search",
@@ -131,9 +136,22 @@ export default async function Home({
     faSun,
     faMap,
   ];
-  const cityKeys = ["rome", "milan", "florence", "turin", "naples", "more"] as const;
+  const cityKeys = [
+    "rome",
+    "milan",
+    "florence",
+    "turin",
+    "naples",
+    "more",
+  ] as const;
   const stepKeys = ["openMap", "searchArea", "filter"] as const;
-  const faqKeys = ["potable", "report", "search", "coverage", "offline"] as const;
+  const faqKeys = [
+    "potable",
+    "report",
+    "search",
+    "coverage",
+    "offline",
+  ] as const;
 
   const countsArr = [
     counts.fountains,
@@ -405,9 +423,7 @@ export default async function Home({
         <section className="py-16 px-4 bg-primary text-primary-content">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-3xl font-bold mb-6">{t("finalTitle")}</h2>
-            <p className="text-lg mb-8 opacity-90">
-              {t("finalDescription")}
-            </p>
+            <p className="text-lg mb-8 opacity-90">{t("finalDescription")}</p>
             <Link href="/app" className="btn btn-secondary btn-lg text-lg px-8">
               <FontAwesomeIcon icon={faMapMarkedAlt} className="mr-2" />
               {t("cta")}
@@ -455,8 +471,8 @@ export default async function Home({
           </nav>
           <aside>
             <p>
-              © {new Date().getFullYear()}{" "}
-              <strong>Fontanelle in Italia</strong> - {t("footerNote")}{" "}
+              © {new Date().getFullYear()} <strong>Fontanelle in Italia</strong>{" "}
+              - {t("footerNote")}{" "}
               <a
                 href="https://www.openstreetmap.org/"
                 target="_blank"

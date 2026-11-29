@@ -9,10 +9,7 @@ import {
 import { useTranslations } from "next-intl";
 
 export type AvailableOverlay =
-  | "stations"
-  | "toilets"
-  | "bicycleParkings"
-  | "playgrounds";
+  "stations" | "toilets" | "bicycleParkings" | "playgrounds";
 export type SelectedOverlays = {
   [key in AvailableOverlay]: boolean;
 };
@@ -24,7 +21,7 @@ export default function OverlaySelector({
   selectedOverlays,
   onChange,
 }: OverlaySelectorProps) {
-  const t = useTranslations('app');
+  const t = useTranslations("app");
 
   return (
     <div
@@ -40,13 +37,13 @@ export default function OverlaySelector({
         <FontAwesomeIcon icon={faLayerGroup} size="lg" />
       </div>
       <div className="collapse-content px-2 mt-0.5 peer-checked:pb-2">
-        <div className="sr-only">{t('overlayLabel')}</div>
+        <div className="sr-only">{t("overlayLabel")}</div>
         <div className="join join-vertical">
           <button
             className={`btn join-item px-2 ${
               selectedOverlays.stations ? "btn-neutral dark:btn-primary" : ""
             }`}
-            aria-label={t('overlays.stations')}
+            aria-label={t("overlays.stations")}
             onClick={() =>
               onChange({
                 ...selectedOverlays,
@@ -60,7 +57,7 @@ export default function OverlaySelector({
             className={`btn join-item px-2 ${
               selectedOverlays.toilets ? "btn-neutral dark:btn-primary" : ""
             }`}
-            aria-label={t('overlays.toilets')}
+            aria-label={t("overlays.toilets")}
             onClick={() =>
               onChange({
                 ...selectedOverlays,
@@ -76,7 +73,7 @@ export default function OverlaySelector({
                 ? "btn-neutral dark:btn-primary"
                 : ""
             }`}
-            aria-label={t('overlays.bicycleParkings')}
+            aria-label={t("overlays.bicycleParkings")}
             onClick={() =>
               onChange({
                 ...selectedOverlays,
@@ -90,7 +87,7 @@ export default function OverlaySelector({
             className={`btn join-item px-2 ${
               selectedOverlays.playgrounds ? "btn-neutral dark:btn-primary" : ""
             }`}
-            aria-label={t('overlays.playgrounds')}
+            aria-label={t("overlays.playgrounds")}
             onClick={() =>
               onChange({
                 ...selectedOverlays,

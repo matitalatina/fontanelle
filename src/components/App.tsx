@@ -42,7 +42,7 @@ export default function App() {
         ></label>
         <ul
           className="menu menu-xl bg-base-200/85 backdrop-blur-sm text-base-content min-h-full w-80"
-          aria-label={t('app.appMenuLabel')}
+          aria-label={t("app.appMenuLabel")}
         >
           <ThemeToggle />
           <TileLayerSelector
@@ -52,13 +52,13 @@ export default function App() {
           <li>
             <Link href="/legend">
               <FontAwesomeIcon icon={faBookOpen} className="mr-2" />{" "}
-              {t('common.legend')}
+              {t("common.legend")}
             </Link>
           </li>
           <li>
             <Link href="/credits">
               <FontAwesomeIcon icon={faInfoCircle} className="mr-2" />{" "}
-              {t('common.credits')}
+              {t("common.credits")}
             </Link>
           </li>
           <div className="flex-1"></div>

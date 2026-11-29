@@ -12,7 +12,7 @@ export default function LocateButton({
 }) {
   const zIndex = 4000;
   const positionStyle = `absolute bottom-8 right-4`;
-  const t = useTranslations('app');
+  const t = useTranslations("app");
 
   if (locationState.status === "loading") {
     return (
@@ -22,13 +22,13 @@ export default function LocateButton({
       >
         <div className="tooltip-content">
           <div className="shine-text-primary animate-shine">
-            {t('locationLoading')}
+            {t("locationLoading")}
           </div>
         </div>
         <button
           type="button"
           className="btn btn-circle btn-primary w-14 h-14 shadow-xl pointer-events-none"
-          aria-label={t('locationLoading')}
+          aria-label={t("locationLoading")}
         >
           <span className="loading loading-ring"></span>
         </button>
@@ -40,16 +40,16 @@ export default function LocateButton({
 
     switch (locationState.code) {
       case GeolocationPositionError.PERMISSION_DENIED:
-        message = t('locationPermissionDenied');
+        message = t("locationPermissionDenied");
         break;
       case GeolocationPositionError.POSITION_UNAVAILABLE:
-        message = t('locationUnavailable');
+        message = t("locationUnavailable");
         break;
       case GeolocationPositionError.TIMEOUT:
-        message = t('locationTimeout');
+        message = t("locationTimeout");
         break;
       default:
-        message = t('locationError');
+        message = t("locationError");
     }
 
     return (
@@ -62,7 +62,7 @@ export default function LocateButton({
           type="button"
           className="btn btn-circle btn-primary w-14 h-14 shadow-xl"
           onClick={onClick}
-          aria-label={message ?? t('locationError')}
+          aria-label={message ?? t("locationError")}
         >
           <FontAwesomeIcon icon={faLocationCrosshairs} size="lg" />
         </button>
@@ -75,7 +75,7 @@ export default function LocateButton({
       className={`btn btn-circle btn-primary ${positionStyle} w-14 h-14 shadow-xl`}
       style={{ zIndex }}
       onClick={onClick}
-      aria-label={t('locateMe')}
+      aria-label={t("locateMe")}
     >
       <FontAwesomeIcon icon={faLocationCrosshairs} size="lg" />
     </button>

@@ -20,7 +20,7 @@ export default function SearchBar({
   error,
 }: SearchBarProps) {
   const formRef = useRef<HTMLFormElement>(null);
-  const t = useTranslations('app');
+  const t = useTranslations("app");
 
   useEffect(() => {
     if (formRef.current) {
@@ -39,7 +39,7 @@ export default function SearchBar({
       <input
         type="text"
         className="input input-bordered join-item w-full bg-base-100"
-        placeholder={t('searchPlaceholder')}
+        placeholder={t("searchPlaceholder")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

@@ -21,7 +21,7 @@ export default function LanguageSwitcher() {
       <details>
         <summary>
           <FontAwesomeIcon icon={faGlobe} className="mr-2" />
-          {t('common.language')}
+          {t("common.language")}
         </summary>
         <ul>
           {items.map((item) => (

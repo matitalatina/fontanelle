@@ -67,20 +67,20 @@ export default function ShareAppMenuItem() {
       className={` ${
         tooltipIsOpen ? "tooltip tooltip-open" : ""
       } tooltip-bottom`}
-      data-tip={t('share.copied')}
+      data-tip={t("share.copied")}
     >
       <li>
         <a
           onClick={() =>
             shareApp(showTooltip, {
-              appTitle: t('share.appTitle'),
-              appText: t('share.appText'),
-              unableToShareApp: t('share.appUnavailable'),
+              appTitle: t("share.appTitle"),
+              appText: t("share.appText"),
+              unableToShareApp: t("share.appUnavailable"),
             })
           }
         >
           <FontAwesomeIcon icon={faShareNodes} className="mr-2" />{" "}
-          {t('app.sharingLabel')}
+          {t("app.sharingLabel")}
         </a>
       </li>
     </div>

@@ -14,20 +14,20 @@ export default function ShareAppButton() {
       className={`${
         tooltipIsOpen ? "tooltip tooltip-open" : ""
       } tooltip-bottom w-full`}
-      data-tip={t('share.copied')}
+      data-tip={t("share.copied")}
     >
       <button
         onClick={() =>
           shareApp(showTooltip, {
-            appTitle: t('share.appTitle'),
-            appText: t('share.appText'),
-            unableToShareApp: t('share.appUnavailable'),
+            appTitle: t("share.appTitle"),
+            appText: t("share.appText"),
+            unableToShareApp: t("share.appUnavailable"),
           })
         }
         className="btn btn-outline btn-sm w-full"
       >
         <FontAwesomeIcon icon={faShareNodes} className="mr-2" />
-        {t('credits.shareProjectButton')}
+        {t("credits.shareProjectButton")}
       </button>
     </div>
   );

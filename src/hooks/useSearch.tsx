@@ -24,7 +24,7 @@ export default function useSearch() {
   const [searchResult, setSearchResult] = useState<SearchResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const t = useTranslations('search');
+  const t = useTranslations("search");
   const locale = useLocale();
 
   const handleSearch = async (e?: React.FormEvent) => {
@@ -62,12 +62,12 @@ export default function useSearch() {
         setError(null);
       } else {
         setSearchResult(null);
-        setError(t('noResults'));
+        setError(t("noResults"));
       }
     } catch (error) {
       console.error("Search error:", error);
       setSearchResult(null);
-      setError(t('error'));
+      setError(t("error"));
     } finally {
       setLoading(false);
     }

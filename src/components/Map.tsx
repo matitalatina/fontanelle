@@ -74,6 +74,7 @@ export default function Map({
       <MapContainer
         center={[activeCenter.lat, activeCenter.lng]}
         zoom={ZOOM_DEFAULT}
+        maxZoom={18}
         scrollWheelZoom={true}
         wheelDebounceTime={100}
         zoomAnimation={true}

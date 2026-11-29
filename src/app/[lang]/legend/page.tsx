@@ -47,11 +47,41 @@ export async function generateMetadata({
 export const viewport: Viewport = createViewport();
 
 const iconRows = [
-  { key: "fountain" as const, icon: faFaucetDrip, bg: "bg-fountain", fg: "text-fountain-content", shape: "rounded-md" },
-  { key: "waterHouse" as const, icon: faFaucetDrip, bg: "bg-blue-600", fg: "text-water-house-content", shape: "rounded-md" },
-  { key: "toilet" as const, icon: faRestroom, bg: "bg-toilet", fg: "text-toilet-content", shape: "rounded-md" },
-  { key: "bicycleParking" as const, icon: faParking, bg: "bg-bicycle", fg: "text-bicycle-content", shape: "rounded-md" },
-  { key: "playground" as const, icon: faFutbol, bg: "bg-playground", fg: "text-playground-content", shape: "rounded-full" },
+  {
+    key: "fountain" as const,
+    icon: faFaucetDrip,
+    bg: "bg-fountain",
+    fg: "text-fountain-content",
+    shape: "rounded-md",
+  },
+  {
+    key: "waterHouse" as const,
+    icon: faFaucetDrip,
+    bg: "bg-blue-600",
+    fg: "text-water-house-content",
+    shape: "rounded-md",
+  },
+  {
+    key: "toilet" as const,
+    icon: faRestroom,
+    bg: "bg-toilet",
+    fg: "text-toilet-content",
+    shape: "rounded-md",
+  },
+  {
+    key: "bicycleParking" as const,
+    icon: faParking,
+    bg: "bg-bicycle",
+    fg: "text-bicycle-content",
+    shape: "rounded-md",
+  },
+  {
+    key: "playground" as const,
+    icon: faFutbol,
+    bg: "bg-playground",
+    fg: "text-playground-content",
+    shape: "rounded-full",
+  },
 ];
 
 export default async function LegendPage({
@@ -102,8 +132,13 @@ export default async function LegendPage({
                 {iconRows.map(({ key, icon, bg, fg, shape }) => (
                   <tr key={key}>
                     <td className="text-right">
-                      <div className={`w-12 h-12 ml-auto flex items-center justify-center ${bg} ${shape}`}>
-                        <FontAwesomeIcon icon={icon} className={`${fg} text-xl`} />
+                      <div
+                        className={`w-12 h-12 ml-auto flex items-center justify-center ${bg} ${shape}`}
+                      >
+                        <FontAwesomeIcon
+                          icon={icon}
+                          className={`${fg} text-xl`}
+                        />
                       </div>
                     </td>
                     <td>

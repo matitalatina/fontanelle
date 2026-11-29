@@ -7,7 +7,7 @@ import { faSun, faMoon } from "@fortawesome/free-solid-svg-icons";
 import { useTranslations } from "next-intl";
 
 export default function ThemeToggle() {
-  const t = useTranslations('app');
+  const t = useTranslations("app");
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("isDark");
@@ -86,7 +86,7 @@ export default function ThemeToggle() {
       >
         <div className="flex items-center gap-2">
           <FontAwesomeIcon icon={isDark ? faMoon : faSun} className="mr-2" />
-          <span>{t('themeLabel')}</span>
+          <span>{t("themeLabel")}</span>
         </div>
         <div className="toggle text-base-content">
           <input ref={ref} type="checkbox" checked={!isDark} readOnly />
