@@ -1,5 +1,4 @@
 import { LazyApp } from "@/components/LazyApp";
-import Script from "next/script";
 import { Metadata, Viewport } from "next";
 import { getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
@@ -46,8 +45,7 @@ export default async function AppPage({
 
   return (
     <>
-      <Script
-        id="schema-org-data"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
@@ -56,7 +54,7 @@ export default async function AppPage({
               description: t("description"),
               targetPath: `/${lang}/app`,
             }),
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
       <LazyApp />
