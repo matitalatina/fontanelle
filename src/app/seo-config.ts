@@ -138,12 +138,15 @@ export function createMetadata({
 }): Metadata {
   const url = `${BASE_URL}${localizedPath(locale, path)}`;
   const effectiveSocialDescription = socialDescription || description;
-  const localizedAlternates = Object.fromEntries(
-    SUPPORTED_LOCALES.map((supportedLocale) => [
-      supportedLocale,
-      `${BASE_URL}${localizedPath(supportedLocale, path)}`,
-    ]),
-  ) as Record<Locale, string>;
+  const localizedAlternates = {
+    ...Object.fromEntries(
+      SUPPORTED_LOCALES.map((supportedLocale) => [
+        supportedLocale,
+        `${BASE_URL}${localizedPath(supportedLocale, path)}`,
+      ]),
+    ),
+    "x-default": `${BASE_URL}${localizedPath(DEFAULT_LOCALE, path)}`,
+  } as Record<Locale | "x-default", string>;
 
   const pageMetadata: Metadata = {
     alternates: {
@@ -157,10 +160,7 @@ export function createMetadata({
     pageMetadata.title = title;
   }
 
-  // Only add description if different from base
-  if (description !== APP_DESCRIPTION) {
-    pageMetadata.description = description;
-  }
+  pageMetadata.description = description;
 
   // Add keywords if provided
   if (keywords) {
@@ -180,14 +180,34 @@ export function createMetadata({
       title: title || APP_NAME,
       description: effectiveSocialDescription,
       locale: getOpenGraphLocale(locale),
+      alternateLocale: SUPPORTED_LOCALES.filter(
+        (supportedLocale) => supportedLocale !== locale,
+      ).map(getOpenGraphLocale),
       type: "website",
       siteName: APP_NAME,
+      images: [
+        {
+          url: "/opengraph-image.jpg",
+          width: 2048,
+          height: 1536,
+          alt: APP_NAME,
+        },
+      ],
     };
 
     pageMetadata.twitter = {
       title: title || APP_NAME,
       description: effectiveSocialDescription,
       card: "summary_large_image",
+      creator: AUTHOR_TWITTER,
+      images: [
+        {
+          url: "/twitter-image.jpg",
+          width: 2048,
+          height: 1536,
+          alt: APP_NAME,
+        },
+      ],
     };
   }
 

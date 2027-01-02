@@ -28,18 +28,11 @@ const ScrollDownArrow: React.FC<ScrollDownArrowProps> = ({
   };
 
   return (
-    <div
-      className={`cursor-pointer group ${className}`}
+    <button
+      type="button"
+      className={`cursor-pointer group min-h-11 min-w-11 ${className}`}
       onClick={handleClick}
-      role="button"
-      tabIndex={0}
       aria-label={t("scrollDownAria")}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          handleClick();
-        }
-      }}
     >
       <div className="flex flex-col items-center space-y-1 sm:space-y-2">
         {/* Text hint - hidden on very small screens */}
@@ -50,7 +43,7 @@ const ScrollDownArrow: React.FC<ScrollDownArrowProps> = ({
         {/* Arrow container with background */}
         <div className="relative">
           {/* Background circle */}
-          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center group-hover:bg-white/20 group-hover:border-white/30 transition-all duration-300">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center group-hover:bg-white/20 group-hover:border-white/30 transition-all duration-300">
             {/* Double arrow for better visibility */}
             <div className="relative">
               <FontAwesomeIcon
@@ -66,10 +59,10 @@ const ScrollDownArrow: React.FC<ScrollDownArrowProps> = ({
           </div>
 
           {/* Subtle glow effect */}
-          <div className="absolute inset-0 w-10 h-10 sm:w-12 sm:h-12 bg-primary/20 rounded-full blur-lg animate-fade-pulse opacity-50 group-hover:opacity-80 transition-opacity duration-300"></div>
+          <div className="absolute inset-0 w-11 h-11 sm:w-12 sm:h-12 bg-primary/20 rounded-full blur-lg animate-fade-pulse opacity-50 group-hover:opacity-80 transition-opacity duration-300"></div>
         </div>
       </div>
-    </div>
+    </button>
   );
 };
 

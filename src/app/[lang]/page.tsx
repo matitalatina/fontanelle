@@ -1,4 +1,3 @@
-import Script from "next/script";
 import { Metadata, Viewport } from "next";
 import { getTranslations, getFormatter } from "next-intl/server";
 import { hasLocale } from "next-intl";
@@ -51,14 +50,13 @@ export async function generateMetadata({
   const counts = getAmenityCounts();
 
   const desc = t("descriptionMeta", {
-    total: counts.total,
+    fountains: counts.fountains,
   });
 
   return createMetadata({
     locale: lang,
     title: t("title"),
     description: desc,
-    socialDescription: t("descriptionSecondary"),
     keywords:
       lang === "it"
         ? [
@@ -162,26 +160,22 @@ export default async function Home({
 
   return (
     <>
-      <Script
-        id="schema-org-data"
+      <script
         type="application/ld+json"
-        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             generateAppJsonLd({
               title: t("title"),
               description: t("descriptionMeta", {
-                total: counts.total,
+                fountains: counts.fountains,
               }),
               targetPath: `/${lang}/app`,
             }),
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
-      <Script
-        id="faq-schema-data"
+      <script
         type="application/ld+json"
-        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             generateFAQJsonLd(
@@ -190,7 +184,7 @@ export default async function Home({
                 answer: t(`faq.${key}Answer`),
               })),
             ),
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -202,14 +196,14 @@ export default async function Home({
               <Link
                 href="/"
                 locale="it"
-                className={`btn btn-sm ${lang === "it" ? "btn-primary" : "btn-ghost"}`}
+                className={`btn btn-sm min-h-11 px-4 ${lang === "it" ? "btn-primary" : "btn-ghost"}`}
               >
                 {tRoot("languages.it")}
               </Link>
               <Link
                 href="/"
                 locale="en"
-                className={`btn btn-sm ${lang === "en" ? "btn-primary" : "btn-ghost"}`}
+                className={`btn btn-sm min-h-11 px-4 ${lang === "en" ? "btn-primary" : "btn-ghost"}`}
               >
                 {tRoot("languages.en")}
               </Link>
@@ -407,7 +401,11 @@ export default async function Home({
             <div className="space-y-6">
               {faqKeys.map((key) => (
                 <div className="collapse collapse-plus bg-base-200" key={key}>
-                  <input type="radio" name="faq-accordion" />
+                  <input
+                    type="radio"
+                    name="faq-accordion"
+                    aria-label={t(`faq.${key}`)}
+                  />
                   <div className="collapse-title text-xl font-medium">
                     <h3>{t(`faq.${key}`)}</h3>
                   </div>
@@ -432,29 +430,35 @@ export default async function Home({
         </section>
 
         <footer className="footer footer-center p-10 bg-base-200 text-base-content flex flex-col sm:flex-row justify-between">
-          <nav className="grid grid-flow-col gap-4">
-            <Link href="/credits" className="link link-hover">
+          <nav className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <Link
+              href="/credits"
+              className="link link-hover inline-flex min-h-11 items-center px-2"
+            >
               <FontAwesomeIcon icon={faInfoCircle} className="mr-1" />
               {tRoot("common.credits")}
             </Link>
-            <Link href="/legend" className="link link-hover">
+            <Link
+              href="/legend"
+              className="link link-hover inline-flex min-h-11 items-center px-2"
+            >
               <FontAwesomeIcon icon={faBookOpen} className="mr-1" />
               {tRoot("common.legend")}
             </Link>
             <a
-              href="https://www.facebook.com/profile.php?id=61579750226046"
+              href="https://www.facebook.com/fontanelleitalia"
               target="_blank"
               rel="noopener noreferrer"
-              className="link link-hover"
+              className="link link-hover inline-flex min-h-11 items-center px-2"
             >
               <FontAwesomeIcon icon={faFacebook} className="mr-1" />
               Facebook
             </a>
             <a
-              href="https://www.instagram.com/fontanelle.italia"
+              href="https://www.instagram.com/fontanelleitalia"
               target="_blank"
               rel="noopener noreferrer"
-              className="link link-hover"
+              className="link link-hover inline-flex min-h-11 items-center px-2"
             >
               <FontAwesomeIcon icon={faInstagram} className="mr-1" />
               Instagram
@@ -463,7 +467,7 @@ export default async function Home({
               href="https://github.com/matitalatina/fontanelle"
               target="_blank"
               rel="noopener noreferrer"
-              className="link link-hover"
+              className="link link-hover inline-flex min-h-11 items-center px-2"
             >
               <FontAwesomeIcon icon={faGithub} className="mr-1" />
               GitHub
