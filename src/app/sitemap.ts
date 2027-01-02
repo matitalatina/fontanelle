@@ -10,7 +10,6 @@ const routes = [
   { path: "", priority: 1.0 },
   { path: "app", priority: 0.9 },
   { path: "legend", priority: 0.8 },
-  { path: "contribute", priority: 0.8 },
   { path: "credits", priority: 0.7 },
 ];
 

@@ -445,13 +445,6 @@ export default async function Home({
               <FontAwesomeIcon icon={faBookOpen} className="mr-1" />
               {tRoot("common.legend")}
             </Link>
-            <Link
-              href="/contribute"
-              className="link link-hover inline-flex min-h-11 items-center px-2"
-            >
-              <FontAwesomeIcon icon={faFaucetDrip} className="mr-1" />
-              {tRoot("contribute.title")}
-            </Link>
             <a
               href="https://www.facebook.com/fontanelleitalia"
               target="_blank"

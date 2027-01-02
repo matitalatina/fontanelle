@@ -35,9 +35,10 @@ Code and live page checks on 2027-01-02, static reading only:
   `next/script` and `afterInteractive`, so it is not part of the initial
   server rendered HTML.
 - The sitemap listed home, app, legend and credits for both locales, without
-  language alternates, and missed the contribute page.
+  language alternates. The contribute page is intentionally hidden and
+  `noindex, nofollow`, so it stays out of the sitemap and out of the footer.
 - The home footer linked the old Instagram handle and a Facebook profile URL
-  with an id parameter, and had no internal link to the contribute page.
+  with an id parameter.
 - Every page preconnected to Google Fonts, but no web font is loaded in the
   codebase, so those connections are wasted work on mobile.
 - The map itself is already lazy loaded on `/app` with `next/dynamic` and
@@ -61,12 +62,13 @@ Code and live page checks on 2027-01-02, static reading only:
   the social description and the JSON-LD description.
 - Render JSON-LD as a plain server side script tag on the home and app
   pages, with `<` escaped, so crawlers see it in the initial HTML.
-- Add the contribute page and language alternates to the sitemap.
+- Add language alternates to the sitemap, keeping the hidden contribute
+  page out of it.
 - Remove the unused Google Fonts dns-prefetch and preconnect hints.
 - Raise language switch, scroll down and footer link tap targets to at least
   44 pixels, make the scroll down control a real `button`, wrap footer links
   on small screens, label FAQ accordion inputs, update the Facebook and
-  Instagram footer links, and add a footer link to the contribute page.
+  Instagram footer links.
 
 ## Hypotheses, not verified
 
